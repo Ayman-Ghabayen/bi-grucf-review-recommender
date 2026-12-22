@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bigrucf"
+version = "1.0.0"
+description = "Review-based collaborative filtering with a Bi-GRU encoder and attention"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ayman S. Ghabayen" }]
+keywords = ["recommender systems", "collaborative filtering", "deep learning", "NLP", "Bi-GRU", "attention"]
+dependencies = [
+  "tensorflow>=2.16",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "scipy",
+  "gensim",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyter"]
+
+[project.urls]
+Paper = "https://doi.org/10.20944/preprints202410.1949.v1"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
